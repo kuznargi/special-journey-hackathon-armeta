@@ -1,0 +1,13 @@
+train: ../train/images
+val: ../valid/images
+test: ../test/images
+
+nc: 1
+names: ['stamp']
+
+roboflow:
+  workspace: jsam
+  project: stamp-detection-okgih
+  version: 8
+  license: CC BY 4.0
+  url: https://universe.roboflow.com/jsam/stamp-detection-okgih/dataset/8

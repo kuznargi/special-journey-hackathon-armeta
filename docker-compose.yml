@@ -1,0 +1,69 @@
+services:
+  # Backend API
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: armeta-backend
+    ports:
+      - "8000:8000"
+    environment:
+      - APP_NAME=Armeta Digital Inspector
+      - APP_VERSION=1.0.0
+      - DEBUG=True
+      - HOST=0.0.0.0
+      - PORT=8000
+      - ALLOWED_ORIGINS=http://localhost:3000,http://localhost:5173,http://localhost:8080
+      - MODEL_PATH=/app/models
+      - YOLO_MODEL_SIZE=n
+      - CONFIDENCE_THRESHOLD=0.1
+      - IOU_THRESHOLD=0.45
+      - USE_ENSEMBLE=False
+      - MAX_UPLOAD_SIZE=50
+      - BATCH_SIZE=8
+      - NUM_WORKERS=4
+      - USE_GPU=False
+      - DEVICE=cpu
+      - LOG_LEVEL=DEBUG
+    volumes:
+      - ./backend/uploads:/app/uploads
+      - ./backend/outputs:/app/outputs
+      - ./backend/models:/app/models
+      - ./signatures_:/app/data/signatures
+      - ./stamp_detection:/app/data/stamps
+      - ./pdfs:/app/data/pdfs
+    networks:
+      - armeta-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "python -c 'import requests; requests.get(\"http://localhost:8000/api/v1/health\")' || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+  # Frontend (Development mode)
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.dev
+    container_name: armeta-frontend
+    ports:
+      - "8080:8080"
+    environment:
+      - VITE_API_URL=http://localhost:8000
+      - VITE_MAX_FILE_SIZE=52428800
+      - VITE_POLLING_INTERVAL=2000
+    volumes:
+      - ./frontend/src:/app/src
+      - ./frontend/public:/app/public
+      - /app/node_modules
+    depends_on:
+      - backend
+    networks:
+      - armeta-network
+    restart: unless-stopped
+
+networks:
+  armeta-network:
+    driver: bridge

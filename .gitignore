@@ -1,0 +1,93 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+venv/
+env/
+ENV/
+.venv
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Environment
+.env
+.env.local
+
+# Backend
+backend/uploads/*
+backend/outputs/*
+backend/models/runs/*
+backend/models/custom/*
+!backend/models/.gitkeep
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/build/
+frontend/.env
+frontend/.env.local
+
+# Docker
+*.tar
+
+# Datasets (large files)
+# Keep structure but ignore data
+signatures_/train/images/*
+signatures_/valid/images/*
+signatures_/test/images/*
+stamp_detection/train/images/*
+stamp_detection/valid/images/*
+stamp_detection/test/images/*
+
+# Test outputs
+benchmark_results/
+*.png
+*.jpg
+*.jpeg
+!README.md
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Model weights (large files)
+*.pt
+*.pth
+*.onnx
+*.weights
+
+# Temporary files
+*.tmp
+tmp/
+temp/

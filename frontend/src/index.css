@@ -1,0 +1,208 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Base dark theme colors - always dark */
+    --background-start: 225 70% 8%;
+    --background-end: 225 50% 12%;
+    --background: 225 60% 10%;
+    --foreground: 0 0% 100%;
+    --foreground-muted: 220 13% 91%;
+
+    /* Glass card backgrounds */
+    --card: 225 40% 15%;
+    --card-foreground: 0 0% 100%;
+
+    --popover: 225 40% 15%;
+    --popover-foreground: 0 0% 100%;
+
+    /* Electric Cyan - AI accents, highlights, active elements */
+    --primary: 190 100% 50%;
+    --primary-foreground: 225 60% 10%;
+    --primary-glow: 190 100% 60%;
+
+    /* Deep Indigo - buttons, CTAs, interactive elements */
+    --secondary: 243 75% 59%;
+    --secondary-foreground: 0 0% 100%;
+    --secondary-hover: 243 75% 65%;
+
+    /* Emerald Green - success states, positive metrics */
+    --success: 160 84% 39%;
+    --success-foreground: 0 0% 100%;
+    --success-light: 160 84% 45%;
+
+    --muted: 225 30% 20%;
+    --muted-foreground: 220 13% 70%;
+
+    --accent: 190 100% 50%;
+    --accent-foreground: 225 60% 10%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 225 30% 25%;
+    --input: 225 30% 20%;
+    --ring: 190 100% 50%;
+
+    --radius: 0.75rem;
+
+    /* Custom colors for detection classes */
+    --detection-signature: 160 84% 39%;
+    --detection-stamp: 243 75% 59%;
+    --detection-qr: 190 100% 50%;
+
+    /* Status colors */
+    --status-pending: 220 13% 50%;
+    --status-processing: 190 100% 50%;
+    --status-completed: 160 84% 39%;
+    --status-failed: 0 84% 60%;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--secondary)) 100%);
+    --gradient-background: linear-gradient(180deg, hsl(var(--background-start)) 0%, hsl(var(--background-end)) 100%);
+    
+    /* Shadows and glows */
+    --shadow-primary: 0 0 40px hsl(var(--primary) / 0.3);
+    --shadow-secondary: 0 0 40px hsl(var(--secondary) / 0.3);
+    --shadow-success: 0 0 30px hsl(var(--success) / 0.3);
+    --shadow-card: 0 10px 30px -10px hsl(225 60% 5% / 0.5);
+    
+    /* Transitions */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-fast: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    background: linear-gradient(180deg, hsl(var(--background-start)) 0%, hsl(var(--background-end)) 100%);
+    min-height: 100vh;
+  }
+
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--background));
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--primary) / 0.3);
+    border-radius: 5px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--primary) / 0.5);
+  }
+}
+
+@layer utilities {
+  /* Glass morphism effect */
+  .glass-card {
+    @apply bg-card/80 backdrop-blur-xl border border-border/50;
+  }
+
+  /* Glow effects */
+  .glow-primary {
+    box-shadow: var(--shadow-primary);
+  }
+
+  .glow-secondary {
+    box-shadow: var(--shadow-secondary);
+  }
+
+  .glow-success {
+    box-shadow: var(--shadow-success);
+  }
+
+  /* Hover lift effect */
+  .hover-lift {
+    @apply transition-transform duration-300 hover:-translate-y-2;
+  }
+
+  /* Gradient text */
+  .gradient-text {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--secondary)) 100%);
+  }
+
+  /* Animated gradient border */
+  .gradient-border {
+    position: relative;
+    background: hsl(var(--card));
+    border-radius: var(--radius);
+  }
+
+  .gradient-border::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius);
+    padding: 2px;
+    background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--secondary)) 100%);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+  }
+}
+
+/* Animations */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.animate-shimmer {
+  animation: shimmer 2s linear infinite;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    hsl(var(--primary) / 0.1) 50%,
+    transparent 100%
+  );
+  background-size: 1000px 100%;
+}
